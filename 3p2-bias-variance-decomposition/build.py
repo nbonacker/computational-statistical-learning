@@ -71,9 +71,9 @@ for ln_lambda in LN_LAMBDAS:
 bias2, variance, test_error = np.array(bias2), np.array(variance), np.array(test_error)
 
 fig, ax = plt.subplots(1, 1, figsize=(6, 3))
-ax.plot(LN_LAMBDAS, bias2, label='(bias)²')
+ax.plot(LN_LAMBDAS, bias2, label='squared bias')
 ax.plot(LN_LAMBDAS, variance, label='variance')
-ax.plot(LN_LAMBDAS, bias2 + variance, label='(bias)² + variance')
+ax.plot(LN_LAMBDAS, bias2 + variance, label='squared bias + variance')
 ax.plot(LN_LAMBDAS, test_error, label='test error')
 ax.grid(True)
 ax.set_xlabel('ln λ', size=10)
@@ -84,5 +84,5 @@ fig.tight_layout()
 fig.savefig(FIGURES_DIR / 'bias_variance.png')
 plt.close(fig)
 
-print(f'Minimum of bias^2 + variance at ln lambda = {LN_LAMBDAS[np.argmin(bias2 + variance)]:.2f}')
+print(f'Minimum of squared bias + variance at ln lambda = {LN_LAMBDAS[np.argmin(bias2 + variance)]:.2f}')
 print(f'Minimum of test error at ln lambda = {LN_LAMBDAS[np.argmin(test_error)]:.2f}')

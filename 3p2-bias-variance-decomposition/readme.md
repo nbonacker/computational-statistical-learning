@@ -13,9 +13,9 @@ Fitting the model to data sets $\mathcal{D}$ gives an average prediction $\bar{y
 
 $$\text{expected loss} = (\text{bias})^2 + \text{variance} + \text{noise}$$
 
-- $(\text{bias})^2 = \int (\bar{y}(x) - h(x))^2 p(x) dx$: how far the average fit is from the true function
-- $\text{variance} = \int \mathbb{E}_\mathcal{D}[(y(x; \mathcal{D}) - \bar{y}(x))^2] p(x) dx$: how much the fits scatter around their average
-- $\text{noise} = \sigma^2$: irreducible error in the data
+- $\text{squared bias}: \int dx \left(\mathbb{E}_\mathcal{D}[\bar{y}(x)] - h(x)\right)^2 p(x)$: how far the average fit is from the true function
+- $\text{variance}: \int dx \mathbb{E}_\mathcal{D}\left[(y(x; \mathcal{D}) - \mathbb{E}_\mathcal{D}[\bar{y}(x)])^2\right] p(x)$: how much the fits scatter around their average
+- $\text{noise}: \int dx \int dt (t - h(x))^2 p(x, t) p(x)$: the irreducible error from the noise in the data
 
 ## Implementation
 - NumPy only for the model (`bias_variance.py`)
@@ -30,7 +30,7 @@ Left: 20 of the 100 fits. Right: average of the 100 fits and the true function.
 
 ![Regularization](figures/regularization.png)
 
-### Bias-variance trade-off
+### Bias-variance decomposition
 ![Bias-variance decomposition](figures/bias_variance.png)
 
 Interpretation: large $\lambda$ gives a stiff model with high bias and low variance; small $\lambda$ gives a flexible model
